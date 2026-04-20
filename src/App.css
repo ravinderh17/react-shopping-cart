@@ -24,6 +24,17 @@
   align-items: center;
   gap: 2%;
 }
+.favorites-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background-color: #fff0ee;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c73b0f;
+}
 
 .product-list{
   display: grid;

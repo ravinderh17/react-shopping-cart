@@ -1,25 +1,53 @@
 import PropTypes from 'prop-types'; 
 import './Card.css'
 import { addtoCart } from '../../redux/Action/cartActions';
+import { addToFavorites, removeFromFavorites } from '../../redux/Action/favoritesActions';
 import { useDispatch, useSelector } from 'react-redux';
 import AddtoCartButton from '../ReusableButton/ReusableButton';
 import Counter from '../Counter/Counter'
 export default function Card({product}) {
 
-    // use redux state here, for tracking list of items present in cart currently
-    // if no item , for button- display just add to cart button
-    // keep track of items in cart using cartitems
-    //  display counter component instead of button -- only if item/product from list of products already present under cart-items section---- (cart-items have name of that product --- (we can use cartitems[name]))
     const dispatch = useDispatch()
     const cartItems = useSelector((state) => (state.cart.items))
+    const favoriteItems = useSelector((state) => (state.favorites.items))
     const {image, name, price} = product
     const uniqueId = `clip-${Math.random().toString(36).substring(2, 9)}`;
+    const isFavorite = !!favoriteItems[name];
+    
     const handleAddToCart = () => {
       dispatch(addtoCart(name))
-  }
+    }
+    
+    const handleToggleFavorite = () => {
+      if (isFavorite) {
+        dispatch(removeFromFavorites(name));
+      } else {
+        dispatch(addToFavorites(name));
+      }
+    }
+
   return (
     <div className="card">
         <div className="productCard-head">
+          <button 
+            className={`favorite-button ${isFavorite ? 'favorited' : ''}`}
+            onClick={handleToggleFavorite}
+            aria-label={isFavorite ? '取消收藏' : '添加收藏'}
+          >
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              width="20" 
+              height="20" 
+              viewBox="0 0 24 24" 
+              fill={isFavorite ? "#C73B0F" : "none"} 
+              stroke={isFavorite ? "#C73B0F" : "currentColor"} 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            >
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
           <picture>
                 <source media="(min-width: 1024px)" srcSet={image.desktop} />
                 <source media="(min-width: 768px)" srcSet={image.tablet} />
@@ -43,7 +71,6 @@ export default function Card({product}) {
           </div>
 
         <div className="productCard-body">
-              {/* <p className="card-category">{category}</p>        */}
               <h4 className="card-title">{name}</h4>
               <div className="price">
                 <p className="card-price">{`$ ${price}`}</p>

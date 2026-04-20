@@ -5,6 +5,33 @@ picture:hover{
   opacity: 40%;
   transition: ease-in;
 } 
+.favorite-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.favorite-button:hover {
+  transform: scale(1.1);
+  background-color: white;
+}
+.favorite-button.favorited {
+  background-color: #fff0ee;
+}
+.favorite-button.favorited:hover {
+  background-color: #ffe0d9;
+}
 .productCard-body{
     max-width: 100%;
     padding-top: 1em;
