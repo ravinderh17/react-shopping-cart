@@ -1,7 +1,9 @@
-import { ADD_TO_CART, REMOVE_FROM_CART, CLEAR_CART, DECREMENT_ITEM } from '../Action/cartActions';
+import { ADD_TO_CART, REMOVE_FROM_CART, CLEAR_CART, DECREMENT_ITEM, APPLY_DISCOUNT_CODE, REMOVE_DISCOUNT_CODE } from '../Action/cartActions';
 
 const initialState = {
     items: {},
+    discountCode: null,
+    discountPercent: 0,
 }
 
 const cartReducer = (state = initialState, action) => {
@@ -30,19 +32,27 @@ const cartReducer = (state = initialState, action) => {
                     delete updatedItems[itemName];
                 }
 
+                const isCartEmpty = Object.keys(updatedItems).length === 0;
+
                 return {
                     ...state,
                     items: updatedItems,
+                    discountCode: isCartEmpty ? null : state.discountCode,
+                    discountPercent: isCartEmpty ? 0 : state.discountPercent,
                 };
             }
 
             return state;
         }
         case REMOVE_FROM_CART: {
+            // eslint-disable-next-line no-unused-vars
             const { [action.payload]: _, ...restItems } = state.items;
+            const isCartEmpty = Object.keys(restItems).length === 0;
             return {
                 ...state,
                 items: restItems,
+                discountCode: isCartEmpty ? null : state.discountCode,
+                discountPercent: isCartEmpty ? 0 : state.discountPercent,
             };
         }
 
@@ -51,6 +61,27 @@ const cartReducer = (state = initialState, action) => {
             return {
                 ...state,
                 items: {},
+                discountCode: null,
+                discountPercent: 0,
+            };
+
+        case APPLY_DISCOUNT_CODE: {
+            const code = action.payload.toUpperCase();
+            if (code === 'SAVE10') {
+                return {
+                    ...state,
+                    discountCode: code,
+                    discountPercent: 10,
+                };
+            }
+            return state;
+        }
+
+        case REMOVE_DISCOUNT_CODE:
+            return {
+                ...state,
+                discountCode: null,
+                discountPercent: 0,
             };
 
         default:
