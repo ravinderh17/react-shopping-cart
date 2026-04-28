@@ -4,9 +4,20 @@ import { useDispatch } from "react-redux"
 import { removeFromCart } from "../../redux/Action/cartActions"
 import ReusableButton from "../ReusableButton/ReusableButton"
 import { getImageForItem } from "../../../utils";
-export default function CartProduct({ priceMap, cartItems, totalPrice, showProductImage, showPriceLarge }) {
+export default function CartProduct({ 
+  priceMap, 
+  cartItems, 
+  totalPrice, 
+  subtotal, 
+  discountAmount, 
+  discountPercent, 
+  showProductImage, 
+  showPriceLarge 
+}) {
     const dispatch = useDispatch();
-    const products = Object.entries(cartItems); //why tihis and not cartitems from state.cart.items using useselector
+    const products = Object.entries(cartItems);
+    const hasDiscount = discountPercent > 0;
+    
   return (
     <div className="cart-product">
         {products.map(([productName, productQuantity]) => {
@@ -36,28 +47,56 @@ export default function CartProduct({ priceMap, cartItems, totalPrice, showProdu
         
         )
      })}
-        <div className="cart-total">
-                 <div className="cart-total-label">
-                       Order Total
-                  </div>
-                    <div className="cart-total-value">
-                          {`$ ${totalPrice}`}
-                   </div>
+        <div className="cart-total-section">
+          {hasDiscount && (
+            <div className="cart-subtotal">
+              <div className="cart-subtotal-label">
+                折扣前金额
+              </div>
+              <div className="cart-subtotal-value">
+                {`$ ${subtotal.toFixed(2)}`}
+              </div>
+            </div>
+          )}
+          {hasDiscount && (
+            <div className="cart-discount">
+              <div className="cart-discount-label">
+                优惠折扣 ({discountPercent}%)
+              </div>
+              <div className="cart-discount-value">
+                {`-$ ${discountAmount.toFixed(2)}`}
+              </div>
+            </div>
+          )}
+          <div className="cart-total">
+            <div className="cart-total-label">
+              {hasDiscount ? '最终金额' : 'Order Total'}
+            </div>
+            <div className="cart-total-value">
+              {`$ ${totalPrice}`}
+            </div>
+          </div>
         </div>
     </div>
   )
 }
 // Define Prop Types
 CartProduct.propTypes = {
-    priceMap: PropTypes.object.isRequired, // Object mapping product names to their prices
-    cartItems: PropTypes.object.isRequired, // Object with product names as keys and quantities as values
-    totalPrice: PropTypes.number.isRequired, // Total price of all items in the cart
-    showProductImage: PropTypes.bool, // Whether to show product images
-    showPriceLarge: PropTypes.bool, // Whether to show price in a larger font
+    priceMap: PropTypes.object.isRequired,
+    cartItems: PropTypes.object.isRequired,
+    totalPrice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+    subtotal: PropTypes.number,
+    discountAmount: PropTypes.number,
+    discountPercent: PropTypes.number,
+    showProductImage: PropTypes.bool,
+    showPriceLarge: PropTypes.bool,
 };
 
 // Default Props
 CartProduct.defaultProps = {
-    showProductImage: false, // Default to not showing product images
-    showPriceLarge: false, // Default to not showing large prices
+    showProductImage: false,
+    showPriceLarge: false,
+    subtotal: 0,
+    discountAmount: 0,
+    discountPercent: 0,
 };
