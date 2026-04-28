@@ -38,8 +38,22 @@ const OrderModal = () => {
                     />
                     <h2>Order Confirmed</h2>
                     <p>We hope you enjoyed your food!</p>
+                    {orderDetails.discountCode && (
+                        <div className='discount-info-modal'>
+                            <p>优惠码: <strong>{orderDetails.discountCode}</strong> ({orderDetails.discountPercent}% 折扣)</p>
+                        </div>
+                    )}
                     <div className='product-details-modal'>
-                        <CartProduct priceMap={orderDetails?.priceMap} cartItems={orderDetails?.cartItems} totalPrice={orderDetails?.totalPrice} showProductImage={true} showPriceLarge={true} />        
+                        <CartProduct 
+                          priceMap={orderDetails?.priceMap} 
+                          cartItems={orderDetails?.cartItems} 
+                          totalPrice={orderDetails?.totalPrice}
+                          subtotal={orderDetails?.subtotal}
+                          discountAmount={orderDetails?.discountAmount}
+                          discountPercent={orderDetails?.discountPercent}
+                          showProductImage={true} 
+                          showPriceLarge={true} 
+                        />        
                     </div>
                     <ReusableButton className="submit-order" label="Submit Order" onClick={handleStartingNewOrder}/>
                 </div>

@@ -7,6 +7,23 @@
 .checkout-icon,h2{
     text-align: center;
 }
+
+.discount-info-modal {
+    background-color: #e8f5e9;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.discount-info-modal p {
+    margin: 0;
+    color: #2e7d32;
+}
+
+.discount-info-modal strong {
+    font-size: 16px;
+}
     
 .product-details-modal{
     background-color: rgb(247, 246, 246);
